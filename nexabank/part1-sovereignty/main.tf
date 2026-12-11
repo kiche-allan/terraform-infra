@@ -303,9 +303,9 @@ resource "aws_iam_role_policy_attachment" "deployer_admin" {
 }
 
 # ── Outputs ────────────────────────────────────────────────────────────────────
-output "bucket_names"       { value = { for k, b in aws_s3_bucket.data : k => b.bucket } }
-output "key_aliases"        { value = { for k, a in aws_kms_alias.data : k => a.name } }
-output "restricted_bucket"  { value = aws_s3_bucket.data["restricted"].bucket }
+output "bucket_names" { value = { for k, b in aws_s3_bucket.data : k => b.bucket } }
+output "key_aliases" { value = { for k, a in aws_kms_alias.data : k => a.name } }
+output "restricted_bucket" { value = aws_s3_bucket.data["restricted"].bucket }
 output "restricted_key_arn" { value = aws_kms_key.data["restricted"].arn }
-output "internal_key_arn"   { value = aws_kms_key.data["internal"].arn }
-output "deployer_role_arn"  { value = aws_iam_role.deployer.arn }
+output "internal_key_arn" { value = aws_kms_key.data["internal"].arn }
+output "deployer_role_arn" { value = aws_iam_role.deployer.arn }

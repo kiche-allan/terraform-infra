@@ -49,7 +49,7 @@ resource "aws_kms_key" "audit" {
   lifecycle {
     prevent_destroy = true
   }
-  tags                    = { DataClass = "audit" }
+  tags = { DataClass = "audit" }
 }
 
 resource "aws_kms_alias" "audit" {
@@ -65,7 +65,7 @@ resource "aws_s3_bucket" "audit" {
   lifecycle {
     prevent_destroy = true
   }
-  tags                = { DataClass = "audit" }
+  tags = { DataClass = "audit" }
 }
 
 resource "aws_s3_bucket_versioning" "audit" {

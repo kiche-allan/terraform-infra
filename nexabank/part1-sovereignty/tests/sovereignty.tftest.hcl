@@ -1,5 +1,5 @@
 run "rejects_unapproved_region" {
-  command   = plan
+  command = plan
   variables { aws_region = "eu-west-1" }
   expect_failures = [terraform_data.residency_gate]
 }

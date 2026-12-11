@@ -19,7 +19,7 @@ terraform {
     bucket       = "terraform-state-backend-allan-kiche-001"
     key          = "mastery/project/terraform.tfstate"
     region       = "us-east-1"
-    encrypt     = true
+    encrypt      = true
     use_lockfile = true
   }
 }
