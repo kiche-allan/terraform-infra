@@ -16,11 +16,11 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "my-terraform-mastery-state-prod"
-    key            = "mastery/project/terraform.tfstate"
-    region         = "us-west-2"
-    encrypt        = true
-    dynamodb_table = "terraform-lock"
+    bucket       = "terraform-state-backend-allan-kiche-001"
+    key          = "mastery/project/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt     = true
+    use_lockfile = true
   }
 }
 

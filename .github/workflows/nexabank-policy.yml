@@ -1,0 +1,21 @@
+name: nexabank-policy-gate
+on:
+  pull_request:
+    paths: ["nexabank/**"]
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nexabank/part1-sovereignty
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
+      - run: pip install checkov
+      - run: >
+          checkov -d . --framework terraform
+          --external-checks-dir policies
+          --check CKV_AWS_7,CKV_AWS_21,CKV_AWS_145,CKV2_AWS_6,CKV2_NEXA_1

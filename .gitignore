@@ -33,3 +33,9 @@ terraform.rc
 *.pfx
 credentials
 .aws/
+
+# Keep the lock file — it pins provider versions
+!.terraform.lock.hcl
+
+# Editor settings
+.vscode/
